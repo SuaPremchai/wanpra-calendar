@@ -14,7 +14,10 @@ async function get(url, options = {}) {
 }
 const home = await get(site);
 assert.equal(home.status, 200);
-assert.ok((await home.text()).includes('id="customSubscribeBtn"'), 'Live frontend missing subscription UI');
+assert.ok((await home.text()).includes('id="days"'), 'Live home page missing monthly calendar');
+const settingsPage = await get(new URL('settings.html', site));
+assert.equal(settingsPage.status, 200);
+assert.ok((await settingsPage.text()).includes('id="customSubscribeBtn"'), 'Live settings missing subscription UI');
 const config = await get(new URL('src/config.js', site));
 assert.equal(config.status, 200);
 assert.ok((await config.text()).includes(CUSTOM_FEED_ENDPOINT), 'Live frontend uses another endpoint');

@@ -1,42 +1,57 @@
-/* Monthly layout, using the colors and surfaces of the WanPra home page. */
-:root{color-scheme:light dark;--bg:#f7f8fb;--card:#fff;--ink:#172033;--muted:#596579;--line:#e6e9ef;--accent:#80611e;--tint:#fff8e8;--selection:#b28a31;--a:#9a741f;--b:#596579;--c:#18253c;--radius:24px;--shadow:0 8px 24px rgba(15,23,42,.04)}
-@media(prefers-color-scheme:dark){:root{--bg:#0c1220;--card:#111a2b;--ink:#e8edf5;--muted:#a8b2c3;--line:#263146;--accent:#f4cf7b;--tint:#3a2f16;--selection:#f0c86e;--a:#f0c86e;--b:#a8b2c3;--c:#cfe1ff;--shadow:none}}
-*,*::before,*::after{box-sizing:border-box}
+/* iOS-inspired monthly hierarchy, using WanPra’s own colors and typography. */
+:root{color-scheme:light dark;--bg:#f7f8fb;--card:#fff;--ink:#172033;--muted:#596579;--line:#e6e9ef;--accent:#80611e;--tint:#fff8e8;--selection:#b28a31;--a:#9a741f;--b:#596579;--c:#263653;--today-fill:#80611e;--today-ink:#fff;--kon-bg:#eef1f5;--important-bg:#e9eef9;--radius:24px;--shadow:0 8px 24px rgba(15,23,42,.04)}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1220;--card:#111a2b;--ink:#e8edf5;--muted:#a8b2c3;--line:#263146;--accent:#f4cf7b;--tint:#3a2f16;--selection:#f0c86e;--a:#f0c86e;--b:#a8b2c3;--c:#cfe1ff;--today-fill:#f0c86e;--today-ink:#3e2c07;--kon-bg:#212d42;--important-bg:#263653;--shadow:none}}
 body{margin:0;background:var(--bg);color:var(--ink)}
 [hidden]{display:none!important}
-
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.shell{max-width:1180px;margin:auto;padding:0 clamp(16px,4vw,24px)}
-.calendar-nav{border-bottom:1px solid var(--line)}
+.skip:focus{color:#172033}
+.shell{max-width:1180px;margin:auto;padding:0 clamp(12px,4vw,24px)}
+.calendar-nav{height:62px;border-bottom:1px solid var(--line)}
 .calendar-nav .brand{min-height:44px}
 .calendar-nav .brand-subtitle{color:var(--muted)}
 .calendar-nav .setup{display:inline-flex;align-items:center;min-height:44px;padding:0 .8rem;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:.875rem;font-weight:700;text-decoration:none;white-space:nowrap}
 .calendar-nav .setup:hover{background:var(--tint)}
-@media(max-width:380px){.calendar-nav .brand-subtitle{display:none}}
-main{padding:clamp(1.6rem,5vw,4rem) 0}
-.eyebrow{font-size:.75rem;letter-spacing:.16em;color:var(--accent);font-weight:800;margin:0 0 .5rem}
-h1{font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.035em;line-height:1.18;margin:0}
-.intro{margin:.65rem 0 1.4rem;color:var(--muted)}
-.layout{display:grid;gap:1rem;align-items:start}
-.card{box-shadow:var(--shadow);min-width:0;padding:clamp(.75rem,2.5vw,1.45rem);background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
-.month-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:.6rem;margin-bottom:.5rem}
+main{padding:clamp(.75rem,2vw,1.6rem) 0 1.5rem}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;color:var(--accent);font-weight:800;margin:0 0 .35rem}
+h1{font-size:clamp(1.3rem,3vw,2.35rem);letter-spacing:-.025em;line-height:1.2;margin:0}
+.intro{margin:.35rem 0 .85rem;color:var(--muted);font-size:.875rem}
+.layout{display:grid;gap:.85rem;align-items:start}
+.card{box-shadow:var(--shadow);min-width:0;padding:clamp(.85rem,2vw,1.35rem);background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.month{padding:0}
+.month-bar{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:.35rem;padding:.7rem .7rem .3rem;text-align:center}
 h2{font-size:clamp(1.12rem,2.6vw,1.55rem);margin:0}
-.controls{display:flex;gap:.18rem;align-items:center}
-button{font:inherit;color:var(--accent);cursor:pointer;background:none;border:0;border-radius:999px;min-height:44px;padding:0 .45rem}
-.controls button{min-width:44px;font-weight:750;background:var(--bg);border:1px solid var(--line)}
-#prev,#next{font-size:1.65rem;line-height:1}
+#month-name{grid-column:2;grid-row:1;font-size:clamp(1.45rem,5vw,2.15rem);line-height:1.2;letter-spacing:-.02em}
+.month-year{color:var(--muted);font-weight:620}
+button{font:inherit;color:var(--accent);cursor:pointer;background:none;border:0;border-radius:999px;min-height:44px;padding:0 .55rem}
+.month-bar button,.month-actions button{font-weight:750;background:var(--bg);border:1px solid var(--line)}
+#prev,#next{grid-row:1;font-size:1.65rem;line-height:1}
+#prev{grid-column:1}
+#next{grid-column:3}
 button:disabled{opacity:.45;cursor:default}
 .weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
-.weekdays{padding:.5rem 0;font-size:.78rem;color:var(--muted);font-weight:680;border-bottom:1px solid var(--line)}
-.day{display:grid;justify-items:center;align-content:center;gap:.2rem;color:var(--ink);border-radius:13px;min-height:clamp(44px,8vw,62px);padding:0;font-weight:620}
-.day[aria-current=date]{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
-.day[aria-pressed=true]{background:var(--tint);color:var(--accent);box-shadow:inset 0 0 0 1px currentColor}
+.weekdays{padding:.5rem 0;font-size:.78rem;font-weight:700}
+.weekdays :is(:first-child,:last-child),.day.weekend{color:var(--muted)}
+.day,.day-spacer{border-top:1px solid var(--line);min-height:88px;min-height:clamp(82px,11.5dvh,112px)}
+.day{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;justify-items:center;align-items:start;gap:.15rem;color:var(--ink);border-radius:0;padding:.36rem .1rem .55rem;font-weight:680}
+.day-number{display:grid;place-items:center;min-width:34px;height:34px;padding:0 .18rem;border-radius:999px;font-size:clamp(1.05rem,5vw,1.35rem);line-height:1;font-variant-numeric:tabular-nums}
+.day[aria-current=date] .day-number{background:var(--today-fill);color:var(--today-ink);font-weight:800}
+.day[aria-pressed=true] .day-number{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--selection)}
+.day[aria-pressed=true]:not([aria-current=date]) .day-number{background:var(--tint);color:var(--accent)}
+.day:focus-visible{outline-offset:-3px;position:relative;z-index:1}
 @media(hover:hover){button:not(:disabled):hover{background:var(--tint)}}
-.dots,.legend,.legend span{display:flex;align-items:center;gap:.25rem}
-.dots{height:.55rem}
-.legend{flex-wrap:wrap;justify-content:center;gap:.65rem;border-top:1px solid var(--line);padding-top:.85rem;margin-top:.4rem;font-size:.8rem;color:var(--muted)}
+.day-chips{display:grid;align-content:start;justify-items:center;gap:3px;min-width:0;width:100%}
+.day-chip{display:flex;align-items:center;gap:3px;border-radius:999px;min-width:0;max-width:100%;padding:.06rem .28rem;line-height:1.45;font-size:clamp(.625rem,2.7vw,.73rem);color:var(--accent);background:var(--tint)}
+.day-chip .mark{width:.4rem;height:.4rem}
+.day-chip .chip-full{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.day-chip.wankon{color:var(--b);background:var(--kon-bg)}
+.day-chip.important{color:var(--c);background:var(--important-bg)}
+.chip-short{display:none}
+.month-actions{display:flex;justify-content:space-between;gap:.5rem;padding:.65rem .8rem;border-top:1px solid var(--line)}
+.month-actions button{font-size:.84rem;padding-inline:.8rem}
+.legend,.legend span{display:flex;align-items:center;gap:.25rem}
+.legend{flex-wrap:wrap;justify-content:center;gap:.65rem;border-top:1px solid var(--line);padding:.65rem .3rem;font-size:.8rem;color:var(--muted)}
 .mark{display:inline-block;width:.57rem;height:.57rem;flex:none;background:var(--a);border-radius:50%}
-.mark.wankon{background:transparent;border:2px solid var(--b)}
+.mark.wankon{background:transparent;border:1.5px solid var(--b)}
 .mark.important{background:var(--c);border-radius:1px}
 .event{display:flex;gap:.65rem;align-items:baseline;padding:.65rem 0;border-bottom:1px solid var(--line)}
 .event:last-child{border-bottom:0}
@@ -44,15 +59,16 @@ button:disabled{opacity:.45;cursor:default}
 .event small,.coverage,.empty{color:var(--muted)}
 .event small{margin-top:.12rem;line-height:1.45}
 .coverage{margin:.1rem .4rem;font-size:.8rem}
-@media(min-width:760px){.layout{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}.coverage{grid-column:1/-1}}
-
-/* Main task first: compact introduction and an actionable day panel. */
-main{padding:clamp(1.15rem,3vw,2.6rem) 0 1.5rem}
-h1{font-size:clamp(1.8rem,4.5vw,3rem)}
-.intro{margin:.4rem 0 1rem}
 .agenda .empty{padding:0;margin:.65rem 0;text-align:left;line-height:1.55}
 .agenda .next-wanphra{display:block;width:100%;padding:.65rem .8rem;text-align:left;border-radius:12px;border:1px solid var(--selection);background:var(--tint);font-weight:700;line-height:1.4}
-.calendar-footer{display:flex;justify-content:flex-start;gap:.4rem 1.25rem;flex-wrap:wrap;padding:.15rem 0 1.1rem;border-color:var(--line)}
+.calendar-footer{display:flex;flex-direction:row;justify-content:flex-start;gap:.4rem 1.25rem;flex-wrap:wrap;padding:.15rem 0 1.1rem;border-color:var(--line)}
 .calendar-footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font-weight:650;text-underline-offset:3px}
-@media(max-width:420px){.month{padding-inline:.5rem}.month-bar{padding-inline:.25rem}.weekdays{font-size:.76rem}}
+@media(max-width:759px){
+  /* On phones the month, not introductory copy, is the first visible content. */
+  .calendar-intro{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media(max-width:350px){.shell{padding-inline:5px}}
+@media(max-width:470px){.day-chip.important .chip-full{display:none}.chip-short{display:inline}}
+@media(max-width:359px){.day-chip{gap:2px;padding-inline:.16rem}.day-chip .mark{width:.3rem;height:.3rem}}
+@media(min-width:760px){.layout{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.coverage{grid-column:1/-1}.day,.day-spacer{min-height:90px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

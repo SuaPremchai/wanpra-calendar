@@ -40,25 +40,35 @@ function show(dataset){
   }
   function render(focus=false){
     const month = monthOf(selected);
-    byId('month-name').textContent = format(monthFormat,month+'-01');
+    const monthHeading = monthFormat.formatToParts(new Date(month+'-01T00:00:00Z'));
+    byId('month-name').replaceChildren(...monthHeading.map(({type,value}) =>
+      type === 'year' ? element('span','month-year',value) : document.createTextNode(value)));
     byId('selected').textContent = format(dateFormat,selected);
     byId('prev').disabled = month <= monthOf(from);
     byId('next').disabled = month >= monthOf(to);
     byId('today').disabled = !inRange(today);
     const cells = byId('days');
     cells.replaceChildren();
-    for(const date of monthCells(month,bounds)){
-      if(!date){ const spacer=element('span');spacer.setAttribute('aria-hidden','true');cells.append(spacer);continue; }
+    for(const [index,date] of monthCells(month,bounds).entries()){
+      if(!date){ const spacer=element('span','day-spacer');spacer.setAttribute('aria-hidden','true');cells.append(spacer);continue; }
       const entries = grouped.get(date) ?? [];
-      const button=element('button','day',String(Number(date.slice(-2))));
+      const weekend = index % 7 === 0 || index % 7 === 6;
+      const button=element('button',weekend ? 'day weekend' : 'day');
+      button.append(element('span','day-number',String(Number(date.slice(-2)))));
       button.type='button';button.dataset.date=date;button.tabIndex=date===selected?0:-1;
       const kinds=[...new Set(entries.map(e=>e.type))];
-      button.setAttribute('aria-label',[format(dateFormat,date),...kinds.map(k=>labels[k])].join(' · '));
+      button.setAttribute('aria-label',[format(dateFormat,date),...entries.map(e=>e.type==='important'?e.title:labels[e.type])].join(' · '));
       button.setAttribute('aria-pressed',String(date===selected));
       if(date===today)button.setAttribute('aria-current','date');
-      const dots=element('span','dots');dots.setAttribute('aria-hidden','true');
-      for(const kind of kinds)dots.append(element('i','mark '+kind));
-      button.append(dots);cells.append(button);
+      const chips=element('span','day-chips');chips.setAttribute('aria-hidden','true');
+      for(const kind of kinds){
+        const chip=element('span','day-chip '+kind);
+        const title=kind==='important' ? entries.find(e=>e.type===kind).title : labels[kind];
+        chip.append(element('i','mark '+kind),element('span','chip-full',title));
+        if(kind==='important')chip.append(element('span','chip-short','สำคัญ'));
+        chips.append(chip);
+      }
+      button.append(chips);cells.append(button);
     }
     const list=byId('events');
     list.replaceChildren();
@@ -93,6 +103,7 @@ function show(dataset){
     const date=addDays(selected,delta);
     if(inRange(date)){selected=date;render(true);}
   });
+  byId('show-details').addEventListener('click',()=>byId('selected').focus());
   byId('today').addEventListener('click',()=>{selected=today;render(true);});
   byId('prev').addEventListener('click',()=>{moveMonth(-1);if(byId('prev').disabled)byId('next').focus();});
   byId('next').addEventListener('click',()=>{moveMonth(1);if(byId('next').disabled)byId('prev').focus();});

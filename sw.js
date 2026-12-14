@@ -1,5 +1,5 @@
 const CACHE_PREFIX = `wanpra:${self.registration.scope}:`;
-const VERSION = `${CACHE_PREFIX}2026.12.15.2`;
+const VERSION = `${CACHE_PREFIX}2026.12.15.3`;
 const cached = async request => (await caches.open(VERSION)).match(request);
 const STATIC = [
   './', './index.html', './settings.html', './support.html', './support.css', './icons/kbank-logo.svg', './src/ui/support.js', './src/support-config.js', './styles.css', './calendar.html', './calendar.css', './icons/favicon-32.png', './manifest.webmanifest', './icons/favicon-32.png?v=2026.10.04.1',

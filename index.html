@@ -22,29 +22,32 @@
 </header>
 <div class="shell">
 <main id="main">
-<p class="eyebrow">WANPRA CALENDAR</p>
+<div class="calendar-intro">
+<p class="eyebrow" aria-hidden="true">WANPRA CALENDAR</p>
 <h1>ปฏิทินวันพระ</h1>
 <p class="intro">แตะวันที่เพื่อดูวันพระ วันโกน และวันสำคัญ</p>
+</div>
 <p id="load-state" role="status">กำลังโหลดปฏิทิน…</p>
 <noscript>เปิด JavaScript เพื่อดูปฏิทินรายเดือน</noscript>
 <div id="view" hidden class="layout">
 <section class="card month" aria-labelledby="month-name">
 <div class="month-bar">
+<button type="button" id="prev" aria-label="เดือนก่อนหน้า"><span aria-hidden="true">‹</span></button>
 <h2 id="month-name" aria-live="polite"></h2>
-<div class="controls">
-<button type="button" id="today">วันนี้</button>
-<button type="button" id="prev" aria-label="เดือนก่อนหน้า">‹</button>
-<button type="button" id="next" aria-label="เดือนถัดไป">›</button>
-</div>
+<button type="button" id="next" aria-label="เดือนถัดไป"><span aria-hidden="true">›</span></button>
 </div>
 <div class="weekdays" aria-hidden="true"><span>อา.</span><span>จ.</span><span>อ.</span><span>พ.</span><span>พฤ.</span><span>ศ.</span><span>ส.</span></div>
 <div class="days" id="days" role="group" aria-label="วันที่ในเดือน"></div>
+<div class="month-actions">
+<button type="button" id="today">วันนี้</button>
+<button type="button" id="show-details">ดูรายละเอียดวันที่เลือก</button>
+</div>
 <div class="legend" aria-label="สัญลักษณ์"><span><i class="mark wanphra"></i>วันพระ</span><span><i class="mark wankon"></i>วันโกน</span><span><i class="mark important"></i>วันสำคัญ</span></div>
 </section>
 <aside class="card agenda" aria-labelledby="selected">
 <p class="eyebrow">วันที่เลือก</p>
 <div aria-live="polite">
-<h2 id="selected"></h2>
+<h2 id="selected" tabindex="-1"></h2>
 <div id="events"></div>
 </div>
 </aside>

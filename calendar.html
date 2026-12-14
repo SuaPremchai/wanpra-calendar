@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f5fa">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'">
+<title>ปฏิทินวันพระรายเดือน · WanPra</title>
+<link rel="icon" href="./icons/favicon-32.png">
+<link rel="stylesheet" href="./calendar.css">
+<script type="module" src="./src/ui/month-view.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+<div class="shell">
+<header class="top"><a class="back" href="./">‹ <span>WanPra</span></a><a class="setup" href="./#builder">ตั้งค่าการเตือน</a></header>
+<main id="main">
+<p class="eyebrow">WANPRA CALENDAR</p>
+<h1>ปฏิทินวันพระ</h1>
+<p class="intro">ดูวันพระ วันโกน และวันสำคัญทางพุทธศาสนา</p>
+<p id="load-state" role="status">กำลังโหลดปฏิทิน…</p>
+<noscript>เปิด JavaScript เพื่อดูปฏิทินรายเดือน</noscript>
+<div id="view" hidden class="layout">
+<section class="card month" aria-labelledby="month-name">
+<div class="month-bar">
+<h2 id="month-name" aria-live="polite"></h2>
+<div class="controls">
+<button type="button" id="today">วันนี้</button>
+<button type="button" id="prev" aria-label="เดือนก่อนหน้า">‹</button>
+<button type="button" id="next" aria-label="เดือนถัดไป">›</button>
+</div>
+</div>
+<div class="weekdays" aria-hidden="true"><span>อา.</span><span>จ.</span><span>อ.</span><span>พ.</span><span>พฤ.</span><span>ศ.</span><span>ส.</span></div>
+<div class="days" id="days" role="group" aria-label="วันที่ในเดือน"></div>
+<div class="legend" aria-label="สัญลักษณ์"><span><i class="mark wanphra"></i>วันพระ</span><span><i class="mark wankon"></i>วันโกน</span><span><i class="mark important"></i>วันสำคัญ</span></div>
+</section>
+<aside class="card agenda" aria-labelledby="selected">
+<p class="eyebrow">รายละเอียด</p>
+<div aria-live="polite">
+<h2 id="selected"></h2>
+<div id="events"></div>
+</div>
+</aside>
+<p class="coverage" id="coverage"></p>
+</div>
+</main>
+</div>
+</body>
+</html>

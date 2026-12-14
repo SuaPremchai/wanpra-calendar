@@ -3,20 +3,20 @@ import fs from 'node:fs/promises';
 
 test.beforeEach(async ({ page }, testInfo) => {
   if (['legacy cache cannot override newly installed application', 'unconfigured subscription keeps working ICS fallback', 'offline reload works and worker activation preserves other apps caches'].includes(testInfo.title)) return;
-  await page.goto('./');
+  await page.goto('./settings.html');
   await expect(page.locator('#summaryTypes')).toHaveText('วันพระ + วันสำคัญ');
 });
 
 test('legacy cache cannot override newly installed application', async ({ page, baseURL }) => {
   await page.route('**/src/ui/app.js', route => route.fulfill({ body: '', contentType: 'text/javascript' }));
-  await page.goto('./');
+  await page.goto('./settings.html');
   await page.unroute('**/src/ui/app.js');
   await page.evaluate(async url => {
     const legacy = await caches.open('wanpra-v2-20261004');
     await legacy.put(url, new Response('<html><body>Stale legacy application</body></html>', { headers: { 'Content-Type': 'text/html' } }));
     await navigator.serviceWorker.register('./sw.js');
     await navigator.serviceWorker.ready;
-  }, baseURL);
+  }, new URL('settings.html',baseURL).href);
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
   await page.reload();
   await expect(page.locator('#summaryTypes')).toHaveText('วันพระ + วันสำคัญ');
@@ -29,7 +29,7 @@ test('project subpath, refresh and required assets have no errors', async ({ pag
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
   page.on('response', response => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
-  await page.goto('./index.html');
+  await page.goto('./settings.html');
   await expect(page.locator('#coverage')).toHaveText('ข้อมูล พ.ศ. 2569–2570');
   await page.reload();
   await expect(page.locator('#appError')).toBeHidden();
@@ -115,7 +115,7 @@ test('manifest and service worker remain inside project scope', async ({ page, b
 
 test('offline reload works and worker activation preserves other apps caches', async ({ page, context }) => {
   await page.route('**/src/ui/app.js', route => route.fulfill({ body: '', contentType: 'text/javascript' }));
-  await page.goto('./');
+  await page.goto('./settings.html');
   await page.evaluate(async () => {
     await caches.open('another-app-cache');
     await navigator.serviceWorker.register('./sw.js');
@@ -190,7 +190,7 @@ test('custom subscription offers manual copy when clipboard permission is denied
 
 test('unconfigured subscription keeps working ICS fallback', async ({ page }) => {
   await page.route('**/src/config.js', route => route.fulfill({ contentType: 'text/javascript', body: 'export const CUSTOM_FEED_ENDPOINT = null;' }));
-  await page.goto('./');
+  await page.goto('./settings.html');
   await expect(page.locator('#summaryTypes')).toHaveText('วันพระ + วันสำคัญ');
   await expect(page.locator('#customSubscribeBtn')).toBeDisabled();
   await expect(page.locator('#subscriptionUnavailable')).toBeVisible();

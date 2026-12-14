@@ -63,7 +63,16 @@ function show(dataset){
     const list=byId('events');
     list.replaceChildren();
     const entries=grouped.get(selected)??[];
-    if(!entries.length)list.append(element('p','empty','ไม่มีรายการวันพระ วันโกน หรือวันสำคัญในวันนี้'));
+    if(!entries.length){
+      list.append(element('p','empty','ไม่มีวันพระ วันโกน หรือวันสำคัญในวันนี้'));
+      const next=events.find(event=>event.date>selected && event.type==='wanphra');
+      if(next){
+        const shortcut=element('button','next-wanphra','วันพระถัดไป · '+format(dateFormat,next.date));
+        shortcut.type='button';
+        shortcut.addEventListener('click',()=>{selected=next.date;render(true);});
+        list.append(shortcut);
+      }
+    }
     for(const event of entries){
       const row=element('div','event'), detail=element('div');
       detail.append(element('strong','',event.title),element('small','',event.description));
@@ -93,6 +102,18 @@ function show(dataset){
   byId('view').hidden=false;
 }
 
-loadCalendarDataset().then(show).catch(()=>{
-  status.textContent='โหลดข้อมูลปฏิทินไม่สำเร็จ ลองรีเฟรชหน้านี้อีกครั้ง';
-});
+function openLegacySection() {
+  if (!['#builder','#preview','#help','#faq'].includes(location.hash)) return false;
+  location.replace('./settings.html'+location.hash);
+  return true;
+}
+
+if (!openLegacySection()) {
+  window.addEventListener('hashchange',openLegacySection);
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+  }
+  loadCalendarDataset().then(show).catch(()=>{
+    status.textContent='โหลดข้อมูลปฏิทินไม่สำเร็จ ลองรีเฟรชหน้านี้อีกครั้ง';
+  });
+}

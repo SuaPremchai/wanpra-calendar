@@ -32,3 +32,19 @@ test('missing calendar data gives a readable recovery message',async ({page})=>{
  await expect(page.locator('#days')).toBeHidden();
  await expect(page.getByRole('link',{name:'ตั้งค่าการเตือน'})).toBeVisible();
 });
+
+
+test('monthly view uses the WanPra home brand and light and dark palette',async ({page})=>{
+ await page.emulateMedia({colorScheme:'light'});
+ await page.goto('./');
+ const original=await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor);
+ const logo=await page.locator('.brand-mark').getAttribute('src');
+ await page.getByRole('link',{name:'ดูปฏิทินรายเดือน'}).click();
+ await expect(page.locator('body')).toHaveCSS('background-color',original);
+ await expect(page.locator('.calendar-nav .brand-mark')).toHaveAttribute('src',logo);
+ await expect(page.locator('.day[aria-pressed="true"]')).toHaveCSS('background-color','rgb(255, 248, 232)');
+ await page.emulateMedia({colorScheme:'dark'});
+ await expect(page.locator('body')).toHaveCSS('background-color','rgb(12, 18, 32)');
+ await expect(page.locator('.day[aria-pressed="true"]')).toHaveCSS('background-color','rgb(58, 47, 22)');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(()=>innerWidth));
+});

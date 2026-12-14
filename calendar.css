@@ -1,27 +1,29 @@
-:root{color-scheme:light dark;--bg:#f5f5fa;--card:#fff;--ink:#1c1c22;--muted:#575766;--line:#dedee7;--accent:#ab193e;--tint:#fbe9ef;--a:#6e49ac;--b:#087960;--c:#ac510d;--radius:24px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-@media(prefers-color-scheme:dark){:root{--bg:#121218;--card:#202027;--ink:#f4f3fb;--muted:#b9b7c6;--line:#3c3947;--accent:#ff9cb3;--tint:#441f31;--a:#c0a5ff;--b:#68d8b5;--c:#ffae73}}
+/* Monthly layout, using the colors and surfaces of the WanPra home page. */
+:root{color-scheme:light dark;--bg:#f7f8fb;--card:#fff;--ink:#172033;--muted:#596579;--line:#e6e9ef;--accent:#80611e;--tint:#fff8e8;--selection:#b28a31;--a:#9a741f;--b:#596579;--c:#18253c;--radius:24px;--shadow:0 8px 24px rgba(15,23,42,.04)}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1220;--card:#111a2b;--ink:#e8edf5;--muted:#a8b2c3;--line:#263146;--accent:#f4cf7b;--tint:#3a2f16;--selection:#f0c86e;--a:#f0c86e;--b:#a8b2c3;--c:#cfe1ff;--shadow:none}}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink)}
 [hidden]{display:none!important}
-a{color:var(--accent)}
-.skip{position:absolute;left:1rem;top:-5rem;z-index:2;background:var(--card);padding:.75rem}
-.skip:focus{top:1rem}
+
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.shell{width:min(100% - 28px,1050px);margin:auto}
-.top{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:.5rem;border-bottom:1px solid var(--line)}
-.top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;gap:.45rem;font-weight:680}
-.setup{font-size:.875rem}
+.shell{max-width:1180px;margin:auto;padding:0 clamp(16px,4vw,24px)}
+.calendar-nav{border-bottom:1px solid var(--line)}
+.calendar-nav .brand{min-height:44px}
+.calendar-nav .brand-subtitle{color:var(--muted)}
+.calendar-nav .setup{display:inline-flex;align-items:center;min-height:44px;padding:0 .8rem;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:.875rem;font-weight:700;text-decoration:none;white-space:nowrap}
+.calendar-nav .setup:hover{background:var(--tint)}
+@media(max-width:380px){.calendar-nav .brand-subtitle{display:none}}
 main{padding:clamp(1.6rem,5vw,4rem) 0}
-.eyebrow{font-size:.75rem;letter-spacing:.12em;color:var(--accent);font-weight:780;margin:0 0 .5rem}
+.eyebrow{font-size:.75rem;letter-spacing:.16em;color:var(--accent);font-weight:800;margin:0 0 .5rem}
 h1{font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.035em;line-height:1.18;margin:0}
 .intro{margin:.65rem 0 1.4rem;color:var(--muted)}
 .layout{display:grid;gap:1rem;align-items:start}
-.card{min-width:0;padding:clamp(.75rem,2.5vw,1.45rem);background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.card{box-shadow:var(--shadow);min-width:0;padding:clamp(.75rem,2.5vw,1.45rem);background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
 .month-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:.6rem;margin-bottom:.5rem}
 h2{font-size:clamp(1.12rem,2.6vw,1.55rem);margin:0}
 .controls{display:flex;gap:.18rem;align-items:center}
 button{font:inherit;color:var(--accent);cursor:pointer;background:none;border:0;border-radius:999px;min-height:44px;padding:0 .45rem}
-.controls button{min-width:44px;font-weight:750;background:var(--bg)}
+.controls button{min-width:44px;font-weight:750;background:var(--bg);border:1px solid var(--line)}
 #prev,#next{font-size:1.65rem;line-height:1}
 button:disabled{opacity:.45;cursor:default}
 .weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}

@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 test('monthly calendar opens from home, uses Bangkok today and shows selected events',async ({page})=>{
- await page.clock.setFixedTime(new Date('2026-01-02T18:30:00Z'));
+ await page.clock.setFixedTime(new Date('2026-01-10T18:30:00Z'));
  const errors=[];
  page.on('pageerror', error => errors.push(error.message));
  await page.goto('./');
@@ -8,10 +8,11 @@ test('monthly calendar opens from home, uses Bangkok today and shows selected ev
  await expect(page).toHaveURL(/\/wanpra-calendar\/calendar\.html$/);
  await expect(page.locator('#month-name')).toHaveText('มกราคม 2569');
  const current=page.locator('[aria-current=date]');
- await expect(current).toHaveAttribute('data-date','2026-01-03');
+ await expect(current).toHaveAttribute('data-date','2026-01-11');
  await expect(page.locator('#events')).toContainText('วันพระ');
  await expect(page.getByRole('button',{name:'เดือนก่อนหน้า'})).toBeDisabled();
- await page.locator('[data-date="2026-01-02"]').click();
+ await expect(page.locator('[data-date="2026-01-02"]')).toHaveCount(0);
+ await page.locator('[data-date="2026-01-10"]').click();
  await expect(page.locator('#events')).toContainText('วันโกน');
  await page.keyboard.press('ArrowRight');
  await expect(current).toBeFocused();
